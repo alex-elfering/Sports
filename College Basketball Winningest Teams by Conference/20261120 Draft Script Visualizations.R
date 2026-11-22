@@ -32,7 +32,7 @@ test_cbb_rolling <- cbb_rolling_win_teams |>
 conference_selected <- 'All'
 #conference_selected <- 'MVC'
 
-top_n_view <- 6
+top_n_view <- 12
 
 # functions for visualizations  ----
 
@@ -134,6 +134,15 @@ if(conference_selected == 'All'){
               color = 'steelblue',
               lineend = 'round',
               linewidth = 1) +
+    geom_point(
+      end_labels,
+      mapping = aes(
+        x = season,
+        y = rolling_win_pct
+      ),
+      size = 1.5,
+      color = 'steelblue'
+    ) +
     gghighlight(max(rolling_wins) > 0,
                 use_direct_label = F,
                 unhighlighted_params = list(alpha = 0.3, linewidth = 0.75)) +
