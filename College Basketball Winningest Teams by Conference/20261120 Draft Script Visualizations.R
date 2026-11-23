@@ -87,10 +87,12 @@ if(conference_selected == 'All'){
       total_losses = sum(losses)
     ) |>
     unite(record, c('total_wins','total_losses'), sep ='-')
+
+  last_season <- max(test_cbb_rolling$season)
   
   facet_labels <- setNames(
     paste0(top_school_stats$school_name,
-           "<br><span style='color:gray50; font-size:8pt'>",
+           "<br><span style='color:gray50; font-size:8pt'>Since ",last_season-window_rolling, ": ",
            top_school_stats$record, "</span>"),
     top_school_stats$school_name
   )
@@ -99,8 +101,6 @@ if(conference_selected == 'All'){
     filter(window_rolling_win_var == window_rolling) |>
     filter(school_name %in% top_schools) |>
     mutate(school_name = factor(school_name, levels = top_schools)) #|>
-  
-  last_season <- max(test_cbb_rolling$season)
   
   end_labels <- test_cbb_rolling |>
     filter(school_name %in% top_schools) |>

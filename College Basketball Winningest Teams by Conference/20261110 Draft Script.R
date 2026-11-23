@@ -1,6 +1,9 @@
 # script and output visualizes the winningest men's college basketball teams since the 2000s
 # data source: college basketball reference
 
+
+# the original script was the top 3 winningest teams as of the last season - what about any team in each conference that ever was 'winningest'? 
+
 if(!exists("setup_done")){
   library(tidyverse)
   library(janitor)
@@ -30,8 +33,8 @@ documents_loc <- "~/"
 
 # variables for testing ----
 
-conference_filter <- 'NEC'
-rolling_win_var <- round(runif(1,2,5))
+conference_filter <- 'Big East'
+rolling_win_var <- round(runif(1,7,10))
 
 # functions ----
 roll_conf_label <- function(flag, conf, width, suffix = "") {
@@ -327,8 +330,9 @@ curr_school_list <- rolling_conference_filter |>
   pull(school_name)
 
 latest_winning_programs <- rolling_conference_filter |>
-  filter(season == last_season) |>
-  filter(dense_rank(desc(rolling_wins)) <= 3) |>
+  #filter(season == last_season) |>
+  filter(rolling_win_ranked == 1) |>
+  distinct(school_name) |>
   pull(school_name)
 
 # did another program peak in the visualization that isn't among the top 3 winningest programs?
@@ -527,8 +531,8 @@ conference_trending <- ggplot(
         panel.background = element_blank(), panel.grid.minor = element_blank(),
         panel.grid.major = element_blank(),
         panel.grid.major.y = element_line(color = 'gray92', linetype = 'solid'))
-
-ggsave(plot = conference_trending,file.path(documents_loc, 'test_winningest_teams.png'), device = 'png', width = 7, height = 5, dpi = 300, bg = 'white')
+conference_trending
+#ggsave(plot = conference_trending,file.path(documents_loc, 'test_winningest_teams.png'), device = 'png', width = 7, height = 5, dpi = 300, bg = 'white')
 
 # table ----
 
