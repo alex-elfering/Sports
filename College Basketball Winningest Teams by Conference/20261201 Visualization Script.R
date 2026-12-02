@@ -8,7 +8,7 @@ library(scales)
 
 final_cbb <- read_rds('~/cleaned_cbb.rds')
 
-conference_selected <- 'Big 12'
+conference_selected <- 'SEC'
 
 conference_selected_cbb_schools <- final_cbb |>
   filter(conference == conference_selected) |>
@@ -148,4 +148,4 @@ final_plot <- ggplot() +
         panel.spacing = unit(1.5, "lines")
   )
 
-ggsave(plot = final_plot, '~/GitHub/Sports/College Basketball Winningest Teams by Conference/conference titles won by cbb school.png',width = 24, height = 18)
+ggsave(plot = final_plot, glue('~/GitHub/Sports/College Basketball Winningest Teams by Conference/{conference_selected} conference titles won by cbb school.png'),width = 24, height = 18)
