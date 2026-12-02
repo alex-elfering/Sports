@@ -5,10 +5,11 @@ library(ggtext)
 library(tidyverse)
 library(ggpattern)
 library(scales)
+library(glue)
 
 final_cbb <- read_rds('~/cleaned_cbb.rds')
 
-conference_selected <- 'SEC'
+conference_selected <- 'ACC'
 
 conference_selected_cbb_schools <- final_cbb |>
   filter(conference == conference_selected) |>
