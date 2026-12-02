@@ -17,7 +17,8 @@ cleaned_cbb <- init_cbb |>
   mutate(
     date = mdy(date),
     game_won = ifelse(tm>opp,1,0),
-    game_lost = ifelse(tm<opp,1,0)
+    game_lost = ifelse(tm<opp,1,0),
+    margin = tm-opp
     ) |>
   inner_join(
     mcbb_slugnames, 
@@ -37,6 +38,7 @@ cleaned_cbb <- init_cbb |>
     tm,
     opp,
     ot,
+    margin,
     curr_record,
     game_won,
     game_lost
@@ -79,9 +81,6 @@ post_season_tournaments <- cleaned_cbb |>
   
 # running a specific data frame for 2020 because conference tournaments were incomplete that year
 c_tourn_no_2020 <- cleaned_cbb |>
-  #left_join(school_conferences,
-  #          by = c('school_name' = 'school',
-  #                 'season' = 'season')) |>
   filter(
     type == 'CTOURN',
     season != 2020
@@ -102,9 +101,6 @@ c_tourn_no_2020 <- cleaned_cbb |>
   mutate(tourney_winner = 1)  
   
 tournament_winner_list <- cleaned_cbb |>
-  #left_join(school_conferences,
-  #          by = c('school_name' = 'school',
-  #                 'season' = 'season')) |>
   filter(
     type == 'CTOURN',
     season == 2020,
@@ -127,9 +123,6 @@ tournament_winner_list <- cleaned_cbb |>
   bind_rows(c_tourn_no_2020)
   
 regular_conf_champions <- cleaned_cbb |>
-  #left_join(school_conferences,
-  #          by = c('school_name' = 'school',
-  #                 'season' = 'season')) |>
   filter(
     type == 'REG',
     conference != 'Ind',
@@ -159,6 +152,18 @@ regular_conf_champions <- cleaned_cbb |>
     reg_season_champ = 1
   )
 
+# one-possesion game record
+one_poss_record <- cleaned_cbb |>
+  filter(margin <= 3 & margin >= -3)|>
+  group_by(school_name,
+           season,
+           conference) |>
+  summarise(
+    one_poss_w = sum(game_won),
+    one_poss_l = sum(game_lost),
+    .groups = 'drop'
+  )
+
 final_cbb <- cleaned_cbb |>
   arrange(season,
           school_name) |>
@@ -174,6 +179,10 @@ final_cbb <- cleaned_cbb |>
             .groups = 'drop') |>
   mutate(win_loss_diff = total_wins -total_losses,
          score_diff = total_points-total_points_a) |>
+  left_join(one_poss_record,
+            by = c('season' = 'season',
+                   'conference' = 'conference',
+                   'school_name' = 'school_name')) |>
   left_join(tournament_winner_list,
             by = c('season' = 'season',
                    'conference' = 'conference',
