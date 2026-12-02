@@ -89,6 +89,18 @@ final_plot <- ggplot() +
     na.rm = TRUE,
     show.legend = TRUE
   ) +
+  geom_bar(
+    data = conference_selected_cbb |> filter(!is.na(conference_titles)),
+    mapping = aes(
+      x = season,
+      y = win_loss_diff,
+      #fill = conference_titles
+    ),
+    fill = NA,
+    color = 'black',
+    stat = 'identity',
+    position = 'identity'
+  ) +
   geom_hline(
     yintercept = 0,
     color= 'black'
