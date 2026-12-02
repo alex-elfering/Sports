@@ -198,3 +198,5 @@ final_cbb <- cleaned_cbb |>
     season >= 1996,
     season < 2027
   )
+
+saveRDS(final_cbb, "~/cleaned_cbb.rds")
