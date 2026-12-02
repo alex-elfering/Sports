@@ -9,7 +9,7 @@ library(glue)
 
 final_cbb <- read_rds('~/cleaned_cbb.rds')
 
-conference_selected <- 'Big East'
+conference_selected <- 'SEC'
 
 conference_selected_cbb_schools <- final_cbb |>
   filter(conference == conference_selected) |>
