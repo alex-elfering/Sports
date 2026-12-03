@@ -204,7 +204,7 @@ final_cbb <- cleaned_cbb |>
   ) |>
   select(-tourney_winner,-reg_season_champ) |>
   filter(
-    season >= 1996,
+    season >= 1997,
     season < 2027
   )
 
