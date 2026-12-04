@@ -200,7 +200,8 @@ final_cbb <- cleaned_cbb |>
       case_when(tourney_winner == 1 & reg_season_champ == 0 ~ 'Tournament',
                 tourney_winner == 0 & reg_season_champ == 1 ~ 'Reg. Season',
                 tourney_winner == 1 & reg_season_champ == 1 ~ 'Both'),
-    conference_titles = factor(conference_titles, levels = c('Reg. Season','Tournament','Both'))
+    conference_titles = factor(conference_titles, levels = c('Reg. Season','Tournament','Both')),
+    conference = gsub('AAC', 'American', conference)
   ) |>
   select(-tourney_winner,-reg_season_champ) |>
   filter(

@@ -135,8 +135,9 @@ for(v in latest_conferences){
     coord_cartesian(xlim = c(1996, 2026 + 3), clip = 'off') +
     labs(
       title = glue("<b><span style='font-family:noto;font-size:36pt'>30 Years of MCBB Conference Titles in the {v}</span></b>"),
-      subtitle = "<span style='font-family:noto;font-size:20pt'>Wins minus Losses and Conference Titles by School and Season</span>",
-      caption = 'Data: College-Basketball Reference | Visualization by Alex Elfering | Inspired by "History of the NFL" by Matt Chambers'
+      subtitle = "<span style='font-family:noto;font-size:20pt'>Wins minus Losses and Conference Titles by School and Season, 1996-2026</span>",
+      caption = 'Data: College-Basketball Reference | Visualization by Alex Elfering | Inspired by "History of the NFL" by Matt Chambers',
+      y = ''
     ) +
     theme(legend.position = "top",
           axis.text.x = element_text(size = 9, color = 'gray50', family = 'ibm'),
@@ -170,5 +171,15 @@ for(v in latest_conferences){
           panel.spacing = unit(1.5, "lines")
     )
   
-  ggsave(plot = final_plot, glue('~/GitHub/Sports/College Basketball Winningest Teams by Conference/{v} conference titles won by cbb school.png'),width = 24, height = 18)
+  # since the Big Ten is the largest plot, I want the smaller charts to have the same size as the Big Ten charts
+  n_cols        <- 4
+  ref_rows      <- 5      
+  ref_height    <- 18     
+  header_height <- 2.2    
+  row_height    <- (ref_height - header_height) / ref_rows
+  
+  n_rows      <- ceiling(length(conference_selected_cbb_schools) / n_cols)
+  plot_height <- header_height + n_rows * row_height
+  
+  ggsave(plot = final_plot, glue('~/GitHub/Sports/College Basketball Winningest Teams by Conference/{v} conference titles won by cbb school.png'),width = 24, height = plot_height)
 }
