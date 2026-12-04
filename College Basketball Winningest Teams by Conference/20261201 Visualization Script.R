@@ -135,7 +135,7 @@ for(v in latest_conferences){
     coord_cartesian(xlim = c(1996, 2026 + 3), clip = 'off') +
     labs(
       title = glue("<b><span style='font-family:noto;font-size:36pt'>30 Years of MCBB Conference Titles in the {v}</span></b>"),
-      subtitle = "<span style='font-family:noto;font-size:20pt'>Wins minus Losses and Conference Titles by School and Season, 1996-2026</span>",
+      subtitle = "<span style='font-family:noto;font-size:20pt'>Wins minus Losses and Conference Titles by School and Season, 1997-2026</span>",
       caption = 'Data: College-Basketball Reference | Visualization by Alex Elfering | Inspired by "History of the NFL" by Matt Chambers',
       y = ''
     ) +
